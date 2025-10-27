@@ -1,0 +1,41 @@
+<h1>Welcome to the Assignment 6!  </h1>
+<h1>Public IPv4 address instance: {{ client_ip }}</h1>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Submit</button>
+</form>
+
+{% if original_number %}
+  <p><strong>Original Values: </strong></p>
+  <p>{{ original_number }}</p>
+
+  {% if warn_negative %}
+    <p><strong>Warn: </strong></p>
+    <p>Negative numbers: <strong>{{ warn_negative }}</strong></p>
+  {% endif %}
+
+  {% if average %}
+    <p><strong>Average: </strong></p>
+    <p><strong>{{ average }}</p>
+  {% endif %}
+
+  {% if number_even_or_odd %}
+    <p><strong>Count of positive numbers: </strong></p>
+    <p><strong>{{ number_even_or_odd }}</p>
+  {% endif %}
+
+  {% if sorted_filtered %}
+    <p><strong>List of numbers: </strong></p>
+    <p><strong>{{ list_numbers }}</p>
+
+    <p><strong>Sorted Values (greater than 10): </strong></p>
+    <p><strong>{{ sorted_filtered }}</p>
+  {% endif %}   
+
+
+{% elif error %}
+  <p style="color:red;"><strong>Error:</strong> {{ error }}</p>
+{% endif %}
+
